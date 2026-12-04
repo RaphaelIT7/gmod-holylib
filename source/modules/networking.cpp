@@ -1481,9 +1481,6 @@ bool New_CServerGameEnts_CheckTransmit(IServerGameEnts* gameents, CCheckTransmit
 	const bool bForceTransmit = sv_force_transmit_ents->GetBool();
 	bool bWasTransmitToPlayer = false;
 	// pInfo->m_pTransmitEdict->Or(g_pGlobalTransmitTickCache.g_pAlwaysTransmitCacheBitVec, pInfo->m_pTransmitEdict);
-	pInfo->m_pTransmitEdict->Or(g_nEntityTransmitCache.pAlwaysTransmitBits, pInfo->m_pTransmitEdict);
-	if (bIsHLTV)
-		pInfo->m_pTransmitAlways->Or(g_nEntityTransmitCache.pAlwaysTransmitBits, pInfo->m_pTransmitAlways);
 
 	for (int i=0; i<=g_nEntityTransmitCache.nFullEdictCount; ++i)
 	{
@@ -1517,6 +1514,14 @@ bool New_CServerGameEnts_CheckTransmit(IServerGameEnts* gameents, CCheckTransmit
 
 		// Now only PVS remains
 		DoTransmitPVSCheck(pEnt->edict(), pEnt, bIsHLTV, pInfo, bForceTransmit, skyBoxArea, clientPosition, maxTransmitRange);
+	}
+
+	// Must be right after the full list since CGMod_Player's are in there! Else if we do it further below the client cache gets messed up
+	if (bWasTransmitToPlayer)
+	{
+		// Same here just in case the player was the only pvs thing (which should like almost never be the case tho)
+		pInfo->m_pTransmitEdict->Xor(pClientCache, &pClientCache);
+		bWasTransmitToPlayer = false;
 	}
 
 	if (networking_areasplit.GetBool())
@@ -1571,12 +1576,11 @@ bool New_CServerGameEnts_CheckTransmit(IServerGameEnts* gameents, CCheckTransmit
 		DoTransmitPVSCheck(pEdict, pEnt, bIsHLTV, pInfo, bForceTransmit, skyBoxArea, clientPosition, maxTransmitRange);
 	}
 
-	if (bWasTransmitToPlayer)
-	{
-		// Same here just in case the player was the only pvs thing (which should like almost never be the case tho)
-		pInfo->m_pTransmitEdict->Xor(pClientCache, &pClientCache);
-		bWasTransmitToPlayer = false;
-	}
+	// We apply the always transmits down here to avoid issues when an always transmitted weapon is hit through a pvs path
+	// as then it would possibly just skip stuff and break things
+	pInfo->m_pTransmitEdict->Or(g_nEntityTransmitCache.pAlwaysTransmitBits, pInfo->m_pTransmitEdict);
+	if (bIsHLTV)
+		pInfo->m_pTransmitAlways->Or(g_nEntityTransmitCache.pAlwaysTransmitBits, pInfo->m_pTransmitAlways);
 
 	if (networking_transmit_onfullupdate.GetBool())
 	{
