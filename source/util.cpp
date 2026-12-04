@@ -875,17 +875,6 @@ void Util::AddDetour()
 #endif
 	Detour::CheckValue("get class", "IServer", server != nullptr);
 
-	IServerTools* serverTools = nullptr;
-	if (g_pModuleManager.GetAppFactory())
-		serverTools = (IServerTools*)g_pModuleManager.GetGameFactory()(VSERVERTOOLS_INTERFACE_VERSION, nullptr);
-	else
-		serverTools = server_loader.GetInterface<IServerTools>(VSERVERTOOLS_INTERFACE_VERSION);
-
-	if (serverTools)
-	{
-		entitylist = serverTools->GetEntityList();
-	}
-
 	if (!entitylist)
 	{
 		#if defined(ARCHITECTURE_X86)
