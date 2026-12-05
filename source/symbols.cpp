@@ -44,14 +44,14 @@ namespace Symbols
 
 	const std::vector<Symbol> CBaseEntity_CalcAbsolutePositionSym = { // 64x = "%s[%i]:SetPos( %f %f %f ): Ignoring unreasonable position." -> Entity__SetPos -> CBaseEntity::SetAbsOrigin -> CBaseEntity::CalcAbsolutePosition
 		Symbol::FromName("_ZN11CBaseEntity20CalcAbsolutePositionEv"),
-		Symbol::FromSignature("\x8B\x87\xB8\x01\x00\x00\xF6\xC4\x08\x75\x05\xC3\x0F\x1F\x40\x00"), // 8B 87 B8 01 00 00 F6 C4 08 75 05 C3 0F 1F 40 00
+		Symbol::FromSignature("\x8B\x87*\x01\x00\x00\xF6\xC4\x08\x75*\xC3\x0F\x1F\x40\x00"), // 8B 87 ?? 01 00 00 F6 C4 08 75 ?? C3 0F 1F 40 00
 		Symbol::FromSignature("\x55\x8B\xEC\x83\xEC\x60\x56\x8B\xF1\x8B\x8E\x0C\x01\x00\x00\x8B\xC1\xC1\xE8\x0B\xA8\x01\x0F\x84****"),
 		Symbol::FromSignature("\x4C\x8B\xDC\x53\x48\x81\xEC\x90\x00\x00\x00\x48\x8B\xD9\x8B\x89\x90\x01\x00\x00"), // 4C 8B DC 53 48 81 EC 90 00 00 00 48 8B D9 8B 89 90 01 00 00
 	};
 
 	const std::vector<Symbol> CBaseAnimating_InvalidateBoneCacheSym = {
 		Symbol::FromName("_ZN14CBaseAnimating19InvalidateBoneCacheEv"),
-		Symbol::FromSignature("\x48\x8B\xBF\x70\x16\x00\x00\xE9****\x0F\x1F\x40\x00\x83\xFE\x03\x76\x0B"), // 48 8B BF 70 16 00 00 E9 ?? ?? ?? ?? 0F 1F 40 00 83 FE 03 76 0B
+		Symbol::FromSignature("\x48\x8B\xBF*\x16\x00\x00\xE9****\x0F\x1F\x40\x00\x83\xFE\x03\x76\x0B"), // 48 8B BF ?? 16 00 00 E9 ?? ?? ?? ?? 0F 1F 40 00 83 FE 03 76 0B
 		// How to hopefully find it(Still a pain): Search for "%5.2f : %s : %s : %5.3f\n" -> CBaseAnimating::StudioFrameAdvance() -> StudioFrameAdvanceInternal() -> Studio_InvalidateBoneCacheIfNotMatching() -> Find CBaseAnimating::InvalidateBoneCache by checking which function calls it with -1.0f
 		// Else: Search for 'aim_yaw' -> CNPC_SecurityCamera__UpdateFacing -> CBaseAnimating::InvalidateBoneCache
 	};
@@ -167,14 +167,14 @@ namespace Symbols
 
 	const std::vector<Symbol> CFuncLadder_PlayerGotOffSym = { // "reserved_spot" (big one?) -> Find function -> Find Caller
 		Symbol::FromName("_ZN11CFuncLadder12PlayerGotOffEP11CBasePlayer"),
-		Symbol::FromSignature("\x48\x8D\x87\xF8\x15\x00\x00\x48\x89\xF2\x48\x89\xFE\x66\x0F\xEF\xC0"), // 48 8D 87 F8 15 00 00 48 89 F2 48 89 FE 66 0F EF C0
+		Symbol::FromSignature("\x48\x8D\x87**\x00\x00\x48\x89\xF2\x48\x89\xFE\x66\x0F\xEF\xC0"), // 48 8D 87 ?? ?? 00 00 48 89 F2 48 89 FE 66 0F EF C0
 		NULL_SIGNATURE,
 		Symbol::FromSignature("\x48\x8B\xC1\x4C\x8B\xC2\x48\x8B\xD0\x48\x81\xC1\xB0\x15\x00\x00"), // 48 8B C1 4C 8B C2 48 8B D0 48 81 C1 B0 15 00 00
 	};
 
 	const std::vector<Symbol> CHL2_Player_ExitLadderSym = {
 		Symbol::FromName("_ZN11CHL2_Player10ExitLadderEv"),
-		Symbol::FromSignature("\x80\xBF\xFE\x01\x00\x00\x09\x74\x07\xC3\x66\x0F\x1F\x44\x00\x00"), // 80 BF FE 01 00 00 09 74 07 C3 66 0F 1F 44 00 00
+		Symbol::FromSignature("\x80\xBF**\x00\x00\x09\x74*\xC3\x66\x0F\x1F\x44\x00\x00"), // 80 BF ?? ?? 00 00 09 74 ?? C3 66 0F 1F 44 00 00
 		NULL_SIGNATURE,
 		Symbol::FromSignature("\x40\x53\x48\x83\xEC\x20\x80\xB9\xD6\x01\x00\x00\x09\x48\x8B\xD9"), // 40 53 48 83 EC 20 80 B9 D6 01 00 00 09 48 8B D9
 	};
@@ -244,7 +244,7 @@ namespace Symbols
 
 	const std::vector<Symbol> COM_IsValidPathSym = {
 		Symbol::FromName("_Z15COM_IsValidPathPKc"),
-		Symbol::FromSignature("\x55\x48\x85\xFF\x48\x89\xE5\x41\x54\x53\x74\x44\x0F\xB6\x07\x48\x89\xFB\x3C\x2F\x0F\x94\xC2\x3C\x5C"), // 55 48 85 FF 48 89 E5 41 54 53 74 44 0F B6 07 48 89 FB 3C 2F 0F 94 C2 3C 5C | not unique, the first match is the target
+		Symbol::FromSignature("\x55\x48\x85\xFF\x48\x89\xE5\x41\x54\x53\x74*\x0F\xB6\x07\x48\x89\xFB\x3C\x2F\x0F\x94\xC2\x3C\x5C\x0F\x94\xC0\x08\xC2\x41\x89\xD4"), // 55 48 85 FF 48 89 E5 41 54 53 74 ?? 0F B6 07 48 89 FB 3C 2F 0F 94 C2 3C 5C 0F 94 C0 08 C2 41 89 D4 | Has a byte identical duplicate, first match is the real one
 	};
 
 	const std::vector<Symbol> CHLTVDemoRecorder_StartRecordingSym = {
@@ -375,7 +375,7 @@ namespace Symbols
 
 	const std::vector<Symbol> CServerGameEnts_CheckTransmitSym = { // Find 'cl_updaterate' and you'll find CServerGameClients__ClientSettingsChanged then search for xref to get vtable and it will be above
 		Symbol::FromName("_ZN15CServerGameEnts13CheckTransmitEP18CCheckTransmitInfoPKti"),
-		Symbol::FromSignature("\x55\x48\x89\xE5\x41\x57\x49\x89\xD7\x41\x56\x41\x55\x41\x54\x4C\x63\xE1\x53\x48\x83\xEC\x48"), // 55 48 89 E5 41 57 49 89 D7 41 56 41 55 41 54 4C 63 E1 53 48 83 EC 48
+		Symbol::FromSignature("\x55\x48\x89\xE5\x41\x57\x2A\x2A\x2A\x41\x56\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x53\x48\x83\xEC\x48\x48\x8B\x05\x2A\x2A\x2A\x2A\x48\x89\x75\xC8\x8B\x80\x2A\x2A\x2A\x2A\x85\xC0\x89\x45\x2A\x0F\x85\x2A\x2A\x2A\x2A\x48\x8B\x3D\x2A\x2A\x2A\x2A\x31\xF6\x48\x8B\x07\xFF"), // 55 48 89 E5 41 57 ?? ?? ?? 41 56 ?? ?? ?? ?? ?? ?? ?? 53 48 83 EC 48 48 8B 05 ?? ?? ?? ?? 48 89 75 C8 8B 80 ?? ?? ?? ?? 85 C0 89 45 ?? 0F 85 ?? ?? ?? ?? 48 8B 3D ?? ?? ?? ?? 31 F6 48 8B 07 FF
 		Symbol::FromSignature("\x55\x8B\xEC\x83\xEC\x20\x8B\x0D****\x57\x8B\xB9\x0C\x10\x00\x00"),
 		Symbol::FromSignature("\x4C\x89\x44\x24\x18\x55\x56\x57\x41\x56\x41\x57\x48\x83\xEC\x60"), // 4C 89 44 24 18 55 56 57 41 56 41 57 48 83 EC 60
 	};
@@ -385,7 +385,7 @@ namespace Symbols
 	//---------------------------------------------------------------------------------
 	const std::vector<Symbol> CBaseFileSystem_IsDirectorySym = { // Search for "Unable to rename %s to %s!\n" to get CBaseFileSystem::RenameFile then xref and get the vtable and 2 bellow
 		Symbol::FromName("_ZN15CBaseFileSystem11IsDirectoryEPKcS1_"),
-		Symbol::FromSignature("\x55\x48\x89\xE5\x41\x57\x41\x56\x41\x55\x41\x54\x49\x89\xFC\x53\x48\x81\xEC\xB8\x05\x00\x00"), // 55 48 89 E5 41 57 41 56 41 55 41 54 49 89 FC 53 48 81 EC B8 05 00 00
+		Symbol::FromSignature("\x55\x48\x89\xE5\x41\x57\x41\x56\x41\x55\x49\x89\xFD\x41\x54\x53\x48\x81\xEC\xC8\x05\x00\x00\x48"), // 55 48 89 E5 41 57 41 56 41 55 49 89 FD 41 54 53 48 81 EC C8 05 00 00 48
 		Symbol::FromSignature("\x55\x8B\xEC\x81\xEC\x90\x04\x00\x00"), // 55 8B EC 81 EC 90 04 00 00
 		Symbol::FromSignature("\x40\x55\x53\x56\x57\x41\x57\x48\x8D\xAC\x24\x90\xFB\xFF\xFF"), // 40 55 53 56 57 41 57 48 8D AC 24 90 FB FF FF
 		Symbol::FromSignature("\x55\x8B\xEC\x81\xEC\x9C\x04\x00\x00") // 55 8B EC 81 EC 9C 04 00 00
@@ -393,7 +393,7 @@ namespace Symbols
 
 	const std::vector<Symbol> CBaseFileSystem_FastFileTimeSym = {// Find 'CBaseFileSystem::GetPathTime' then you have CBaseFileSystem__GetPathTime and it's there
 		Symbol::FromName("_ZN15CBaseFileSystem12FastFileTimeEPKNS_11CSearchPathEPKc"),
-		Symbol::FromSignature("\x55\x48\x89\xE5\x41\x56\x41\x55\x49\x89\xFD\x41\x54\x49\x89\xD4\x53\x48\x89\xF3\x48\x81\xEC\xD0\x02\x00\x00"), // 55 48 89 E5 41 56 41 55 49 89 FD 41 54 49 89 D4 53 48 89 F3 48 81 EC D0 02 00 00
+		Symbol::FromSignature("\x55\x48\x89\xE5\x41\x57\x49\x89\xD7\x41\x56\x41\x55\x41\x54\x49\x89\xFC\x53\x48\x89\xF3\x48\x81"), // 55 48 89 E5 41 57 49 89 D7 41 56 41 55 41 54 49 89 FC 53 48 89 F3 48 81
 		Symbol::FromSignature("\x55\x8B\xEC\x81\xEC\x40\x01\x00\x00\x53\x56"), // 55 8B EC 81 EC 40 01 00 00 53 56
 		Symbol::FromSignature("\x40\x53\x56\x57\x48\x81\xEC\xA0\x01\x00\x00"), // 40 53 56 57 48 81 EC A0 01 00 00
 		Symbol::FromSignature("\x55\x8B\xEC\x81\xEC\x4C\x01\x00\x00\x53\x56") // 55 8B EC 81 EC 4C 01 00 00 53 56
@@ -571,7 +571,7 @@ namespace Symbols
 
 	const std::vector<Symbol> CLuaGamemode_CallSym = {
 		Symbol::FromName("_ZN12CLuaGamemode4CallEi"),
-		Symbol::FromSignature("\x55\x48\x89\xE5\x41\x57\x41\x56\x41\x55\x41\x54\x41\x89\xF4\x53\x48\x89\xFB\x48\x83\xEC\x08"), // 55 48 89 E5 41 57 41 56 41 55 41 54 41 89 F4 53 48 89 FB 48 83 EC 08
+		Symbol::FromSignature("\x55\x48\x89\xE5\x41\x57\x41\x56\x41\x55\x41\x54\x41\x89\xF4\x53\x48\x89\xFB\x48\x83\xEC\x08\x4C\x8B\x2D\x2A\x2A\x2A\x2A\x45\x8B\xB5\x2A\x2A\x2A\x2A\x45\x85\xF6\x0F\x85\x2A\x2A\x2A\x2A\xE8\x2A\x2A\x2A\x2A\x84\xC0\x75\x2A\x48\x8D\x05\x2A\x2A\x2A\x2A\x44\x89"), // 55 48 89 E5 41 57 41 56 41 55 41 54 41 89 F4 53 48 89 FB 48 83 EC 08 4C 8B 2D ?? ?? ?? ?? 45 8B B5 ?? ?? ?? ?? 45 85 F6 0F 85 ?? ?? ?? ?? E8 ?? ?? ?? ?? 84 C0 75 ?? 48 8D 05 ?? ?? ?? ?? 44 89
 		Symbol::FromSignature("\x55\x8B\xEC\x53\x56\x57\x8B\xF9\x8B\x0D\x2A\x2A\x2A\x2A\x8B\xB1\x0C\x10\x00\x00\x85\xF6\x74\x2A\x6A\x04\x6A\x00\x68\x2A\x2A\x2A\x2A\x6A\x00\x68\x2A\x2A\x2A\x2A\xFF\x15\x2A\x2A\x2A\x2A\xFF\x15\x2A\x2A\x2A\x2A\x84\xC0\x75\x2A\x8B\x0D\x2A\x2A\x2A\x2A\xFF\x75\x08\x8B\x01\xFF\x90\xEC\x01\x00\x00\x50\x68\x2A\x2A\x2A\x2A\xFF\x15\x2A\x2A\x2A\x2A\x8B\x07\x8B\xCF\x8B\x80\x8C\x00\x00\x00\xFF\xD0\x84\xC0\x74\x2A\x8B\x47\x3C\x8D\x4F\x3C\x8B\x80\x98\x00\x00\x00\xFF\xD0\x84\xC0\x75\x2A\x85\xF6\x74\x2A\x8B\x0D\x2A\x2A\x2A\x2A\xFF\x15\x2A\x2A\x2A\x2A\x5F\x5E\x32\xC0\x5B\x5D\xC2\x04\x00\x8B\x47\x3C\x8D\x4F\x3C\xFF\x90\x84\x00\x00\x00\x8B\x0D\x2A\x2A\x2A\x2A\xFF\x75\x08\x8B\x01\xFF\x90\xE8\x01\x00\x00\x8B\x07\x8B\xCF\xFF\x90\x84\x00\x00\x00\x8B\x0D\x2A\x2A\x2A\x2A"), //55 8B EC 53 56 57 8B F9 8B 0D ? ? ? ? 8B B1 0C 10 00 00 85 F6 74 ? 6A 04 6A 00 68 ? ? ? ? 6A 00 68 ? ? ? ? FF 15 ? ? ? ? FF 15 ? ? ? ? 84 C0 75 ? 8B 0D ? ? ? ? FF 75 08 8B 01 FF 90 EC 01 00 00 50 68 ? ? ? ? FF 15 ? ? ? ? 8B 07 8B CF 8B 80 8C 00 00 00 FF D0 84 C0 74 ? 8B 47 3C 8D 4F 3C 8B 80 98 00 00 00 FF D0 84 C0 75 ? 85 F6 74 ? 8B 0D ? ? ? ? FF 15 ? ? ? ? 5F 5E 32 C0 5B 5D C2 04 00 8B 47 3C 8D 4F 3C FF 90 84 00 00 00 8B 0D ? ? ? ? FF 75 08 8B 01 FF 90 E8 01 00 00 8B 07 8B CF FF 90 84 00 00 00 8B 0D ? ? ? ?
 		Symbol::FromSignature("\x48\x89\x5C\x24\x10\x48\x89\x6C\x24\x18\x57\x48\x83\xEC\x30\x48\x8B\xF9\x8B\xEA\x48\x8B\x0D****\x8B\x99****\x85\xDB\x74*\xC7\x44\x24\x28\x04\x00\x00\x00\x4C\x8D\x0D****\x45\x33\xC0\xC6\x44\x24\x20\x00\x48\x8D\x15****\xFF\x15****\xFF\x15****\x84\xC0\x75*\x48\x8B\x0D****\x8B\xD5\x48\x8B\x01\xFF\x90\xD8\x03\x00\x00\x48\x8B\xD0\x48\x8D\x0D****\xFF\x15****\xCC\x48\x8B\x07\x48\x8B\xCF\x48\x89\x74\x24\x40\xFF\x90\x18\x01\x00\x00\x84\xC0\x74*\x48\x8B\x47\x48\x48\x8D\x4F\x48\xFF\x90\x30\x01\x00\x00\x84\xC0\x75*\x85\xDB\x74*\x48\x8B\x0D****\xFF\x15****\x32\xC0\xEB*\x48\x8B\x47\x48\x48\x8D\x4F\x48\xFF\x90\x08\x01\x00\x00\x48\x8B\x0D****\x8B\xD5\x48\x8B\x01\xFF\x90\xD0\x03\x00\x00\x48\x8B\x07\x48\x8B\xCF\xFF\x90\x08\x01\x00\x00\x48\x8B\x0D****"), // 48 89 5C 24 10 48 89 6C 24 18 57 48 83 EC 30 48 8B F9 8B EA 48 8B 0D ?? ?? ?? ?? 8B 99 ?? ?? ?? ?? 85 DB 74 ?? C7 44 24 28 04 00 00 00 4C 8D 0D ?? ?? ?? ?? 45 33 C0 C6 44 24 20 00 48 8D 15 ?? ?? ?? ?? FF 15 ?? ?? ?? ?? FF 15 ?? ?? ?? ?? 84 C0 75 ?? 48 8B 0D ?? ?? ?? ?? 8B D5 48 8B 01 FF 90 D8 03 00 00 48 8B D0 48 8D 0D ?? ?? ?? ?? FF 15 ?? ?? ?? ?? CC 48 8B 07 48 8B CF 48 89 74 24 40 FF 90 18 01 00 00 84 C0 74 ?? 48 8B 47 48 48 8D 4F 48 FF 90 30 01 00 00 84 C0 75 ?? 85 DB 74 ?? 48 8B 0D ?? ?? ?? ?? FF 15 ?? ?? ?? ?? 32 C0 EB ?? 48 8B 47 48 48 8D 4F 48 FF 90 08 01 00 00 48 8B 0D ?? ?? ?? ?? 8B D5 48 8B 01 FF 90 D0 03 00 00 48 8B 07 48 8B CF FF 90 08 01 00 00 48 8B 0D ?? ?? ?? ??
 	};
@@ -715,14 +715,14 @@ namespace Symbols
 
 	const std::vector<Symbol> CBaseEntity_GMOD_SetShouldPreventTransmitToPlayerSym = { //Find CBaseEntity::GetLuaEntity with "m_LuaEntity != ENTITY!"
 		Symbol::FromName("_ZN11CBaseEntity37GMOD_SetShouldPreventTransmitToPlayerEP11CBasePlayerb"),
-		Symbol::FromSignature("\x55\x48\x8D\x87\xD8\x14\x00\x00\x48\x89\xE5\x41\x57\x41\x89\xD7"), // 55 48 8D 87 D8 14 00 00 48 89 E5 41 57 41 89 D7
+		Symbol::FromSignature("\x55\x48\x8D\x87\x2A\x2A\x2A\x2A\x48\x89\xE5\x41\x57\x41\x89\xD7\x41\x56\x49\x89\xF6\x41\x55\x49\x89\xFD\x41\x54\x53\x48\x83\xEC\x28"), // 55 48 8D 87 ?? ?? ?? ?? 48 89 E5 41 57 41 89 D7 41 56 49 89 F6 41 55 49 89 FD 41 54 53 48 83 EC 28
 		Symbol::FromSignature("\x55\x8B\xEC\x53\x56\x8B\x75\x08\x57\x8B\xF9\x85\xF6\x74\x2A\x8B\x06\x8B\xCE\xFF\x50\x08\x8B\x00"),
 		Symbol::FromSignature("\x40\x53\x56\x57\x41\x55\x41\x56\x48\x83\xEC\x20"),
 	};
 
 	const std::vector<Symbol> CBaseEntity_GMOD_ShouldPreventTransmitToPlayerSym = { //Find CBaseEntity::GetLuaEntity with "m_LuaEntity != ENTITY!"
 		Symbol::FromName("_ZN11CBaseEntity34GMOD_ShouldPreventTransmitToPlayerEP11CBasePlayer"),
-		Symbol::FromSignature("\x31\xC0\x66\x83\xBF\xEE\x14\x00\x00\x00\x75\x04\xC3\x0F\x1F\x00"), // 31 C0 66 83 BF EE 14 00 00 00 75 04 C3 0F 1F 00
+		Symbol::FromSignature("\x31\xC0\x66\x83\xBF\x2A\x2A\x2A\x2A\x00\x75\x04\xC3\x0F\x1F\x00\x55\x48\x89\xE5\x53\x48\x89\xFB\x48\x83\xEC\x08"), // 31 C0 66 83 BF ?? ?? ?? ?? 00 75 04 C3 0F 1F 00 55 48 89 E5 53 48 89 FB 48 83 EC 08
 		Symbol::FromSignature("\x55\x8B\xEC\x56\x8B\xF1\x66\x83\xBE\x3E\x13\x00\x00\x00"),
 		Symbol::FromSignature("\x40\x53\x48\x83\xEC\x20\x66\x83\xB9\xBE\x14\x00\x00\x00"),
 	};
@@ -764,7 +764,7 @@ namespace Symbols
 
 	const std::vector<Symbol> InvalidateSharedEdictChangeInfosSym = {//Search for "NUM_FOR_EDICTINFO: bad pointer" then you get CBaseEdict::GetChangeAccessor and search for the xref
 		Symbol::FromName("_Z32InvalidateSharedEdictChangeInfosv"),
-		Symbol::FromSignature("\x0F\xB7\x05****\x66\x83\xF8\xFF\x74\x1B\x83\xC0\x01\x31\xD2\x66\x89\x05**\x35\x00"), // 0F B7 05 ?? ?? ?? ?? 66 83 F8 FF 74 1B 83 C0 01 31 D2 66 89 05 ?? ?? 35 00
+		Symbol::FromSignature("\x0F\xB7\x05****\x66\x83\xF8\xFF\x74*\x83\xC0\x01\x31\xD2\x66\x89\x05****"), // 0F B7 05 ?? ?? ?? ?? 66 83 F8 FF 74 ?? 83 C0 01 31 D2 66 89 05 ?? ?? ?? ??
 		Symbol::FromSignature("\x66*****\xB9\xFF\xFF\x00\x00\x66\x3B\xC1**\x57\x33\xFF"), // 66 ?? ?? ?? ?? ?? B9 FF FF 00 00 66 3B C1 ?? ?? 57 33 FF
 		Symbol::FromSignature("\x40\x53\x48\x83\xEC\x20\x0F\xB7\x05\x2A\x2A\x2A\x2A")
 	};
@@ -1018,7 +1018,7 @@ namespace Symbols
 
 	const std::vector<Symbol> g_StartedSym = {
 		Symbol::FromName("_ZL9g_Started"),
-		Symbol::FromSignature("\xC6\x05****\x00\xC3\x66\x2E\x0F\x1F\x84\x00\x00\x00\x00\x00"), // C6 05 ?? ?? ?? ?? 00 C3 66 2E 0F 1F 84 00 00 00 00 00
+		Symbol::FromSignature("\xC6\x05\x2A\x2A\x2A\x2A\x01\x31\xC0\xC6\x05\x2A\x2A\x2A\x2A\x00\xC3\x66\x66\x2E\x0F\x1F\x84\x00\x00\x00\x00\x00", 0x9), // C6 05 ?? ?? ?? ?? 01 31 C0 C6 05 ?? ?? ?? ?? 00 C3 66 66 2E 0F 1F 84 00 00 00 00 00
 	};
 
 	//---------------------------------------------------------------------------------
@@ -1101,14 +1101,14 @@ namespace Symbols
 
 	const std::vector<Symbol> CSteam3Server_ClientFindFromSteamIDSym = {
 		Symbol::FromName("_ZN13CSteam3Server21ClientFindFromSteamIDER8CSteamID"),
-		Symbol::FromSignature("\x55\x48\x89\xE5\x41\x57\x41\x56\x48\x8D\x45\xB0\x45\x31\xF6\x41\x55"), // 55 48 89 E5 41 57 41 56 48 8D 45 B0 45 31 F6 41 55
+		Symbol::FromSignature("\x55\x48\x89\xE5\x41\x57\x41\x56\x45\x31\xF6\x41\x55\x4C\x8D\x2D****\x41\x54\x53\x48"), // 55 48 89 E5 41 57 41 56 45 31 F6 41 55 4C 8D 2D ?? ?? ?? ?? 41 54 53 48
 		NULL_SIGNATURE,
 		Symbol::FromSignature("\x48\x89\x5C\x24\x08\x48\x89\x6C\x24\x10\x56\x57\x41\x56\x48\x83\xEC\x50"), // 48 89 5C 24 08 48 89 6C 24 10 56 57 41 56 48 83 EC 50
 	};
 
 	const std::vector<Symbol> CVEngineServer_GMOD_SendToClientSym = {
 		Symbol::FromName("_ZN14CVEngineServer17GMOD_SendToClientEiPvi"),
-		Symbol::FromSignature("\x55\x89\xF6\x48\x89\xE5\x41\x57\x41\x56\x41\x55\x41\x54\x53\x48\x83\xEC\x78"), // 55 89 F6 48 89 E5 41 57 41 56 41 55 41 54 53 48 83 EC 78
+		Symbol::FromSignature("\x55\x48\x89\xE5\x41\x57\x41\x56\x41\x55\x41\x54\x53\x48\x83\xEC\x78\x85\xF6\x0F\x88****\x48"), // 55 48 89 E5 41 57 41 56 41 55 41 54 53 48 83 EC 78 85 F6 0F 88 ?? ?? ?? ?? 48
 		NULL_SIGNATURE,
 		Symbol::FromSignature("\x48\x89\x5C\x24\x08\x48\x89\x6C\x24\x10\x48\x89\x74\x24\x18\x48\x89\x7C\x24\x20\x41\x56\x48\x81\xEC\xA0\x00\x00\x00\x48\x8B\x05****"), // 48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 81 EC A0 00 00 00 48 8B 05 ?? ?? ?? ??
 	};
@@ -1320,7 +1320,7 @@ namespace Symbols
 	//---------------------------------------------------------------------------------
 	const std::vector<Symbol> CEnvSoundscape_UpdateForPlayerSym = { // "CSoundscapeSystem::Init" -> Find vtable of CSoundscapeSystem and from there find it
 		Symbol::FromName("_ZN14CEnvSoundscape15UpdateForPlayerER11ss_update_t"),
-		Symbol::FromSignature("\x55\x48\x89\xE5\x41\x57\x41\x56\x41\x55\x41\x54\x49\x89\xFC\x53\x48\x89\xF3\x48\x81\xEC\x08\x01\x00\x00\x80\xBF\xFC\x15\x00\x00\x00"), // 55 48 89 E5 41 57 41 56 41 55 41 54 49 89 FC 53 48 89 F3 48 81 EC 08 01 00 00 80 BF FC 15 00 00 00
+		Symbol::FromSignature("\x55\x48\x89\xE5\x41\x57\x41\x56\x41\x55\x41\x54\x49\x89\xFC\x53\x48\x89\xF3\x48\x81\xEC\x08\x01\x00\x00\x80\xBF**\x00\x00\x00"), // 55 48 89 E5 41 57 41 56 41 55 41 54 49 89 FC 53 48 89 F3 48 81 EC 08 01 00 00 80 BF ?? ?? 00 00 00
 		// Symbol::FromSignature("\x55\x48\x89\xE5\x41\x57\x41\x56\x41\x55\x41\x54\x49\x89\xFC\x53\x48\x89\xF3\x48******\x80"), // 55 48 89 E5 41 57 41 56 41 55 41 54 49 89 FC 53 48 89 F3 48 ?? ?? ?? ?? ?? ?? 80
 		// I feel like this symbol is wrong :/
 	};
