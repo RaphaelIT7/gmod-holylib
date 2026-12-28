@@ -741,8 +741,8 @@ void hook_CVProfExport_CalculateBudgetGroupTimes_Recursive(CVProfExport* pExport
 			pTestNode = pTestNode->GetParent();
 		}
 
-		if (!bDoParentSearch)
-			pNode->SetCachedParent(pNode, pExport->m_BudgetFlagsFilter);
+		if (bDoParentSearch)
+			pNode->SetCachedParent(pTestNode, pExport->m_BudgetFlagsFilter);
 
 		int groupID = pTestNode->GetBudgetGroupID();
 		if (groupID >= 0 && groupID < MIN(pExport->m_Times.Count(), (intp)IVProfExport::MAX_BUDGETGROUP_TIMES))
