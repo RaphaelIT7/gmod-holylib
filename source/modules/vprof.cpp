@@ -775,6 +775,15 @@ static void hook_CVProfNode_MarkFrame(CVProfNode* pNode)
 			pNode = g_pNodeStack.back();
 			g_pNodeStack.pop_back();
 
+			if ( pNode->m_pSibling )
+			{
+				g_pNodeStack.push_back( pNode->m_pSibling );
+			}
+
+			// RaphaelIT7: We were never called so we can skip a lot of work
+			if ( pNode->m_nPrevFrameCalls == 0 && pNode->m_nCurFrameCalls == 0 )
+				continue;
+
 			pNode->m_nPrevFrameCalls = pNode->m_nCurFrameCalls;
 			pNode->m_PrevFrameTime = pNode->m_CurFrameTime;
 			pNode->m_iPrevL2CacheMiss = pNode->m_iCurL2CacheMiss;
